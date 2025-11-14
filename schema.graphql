@@ -1,5 +1,217 @@
-type ExampleEntity @entity(immutable: true) {
-  id: Bytes!
-  count: BigInt!
-  newContentFactory: Bytes! # address
+type Directory @entity(immutable: false) {
+  id: ID!
+  index: BigInt!
+  txCount: BigInt!
+  swapVolume: BigDecimal!
+  liquidity: BigDecimal!
+  contents: BigInt!
+  contentValue: BigDecimal!
+  collectVolume: BigDecimal!
+}
+
+type User @entity(immutable: false) {
+  id: ID!
+  txCount: BigInt!
+
+  referrer: User
+  referrals: [User!]! @derivedFrom(field: "referrer")
+
+  tokensOwned: [Token!]! @derivedFrom(field: "owner")
+  tokenPositions: [TokenPosition!]! @derivedFrom(field: "user")
+  swaps: [Swap!]! @derivedFrom(field: "user")
+
+  moderator: [Moderator!]! @derivedFrom(field: "user")
+  contentOwned: [ContentPosition!]! @derivedFrom(field: "owner")
+  contentCreated: [ContentPosition!]! @derivedFrom(field: "creator")
+  collects: [Collect!]! @derivedFrom(field: "user")
+}
+
+type Token @entity(immutable: false) {
+  id: ID!
+  name: String!
+  symbol: String!
+  uri: String!
+  owner: User!
+
+  txCount: BigInt!
+  swapVolume: BigDecimal!
+  liquidity: BigDecimal!
+  totalSupply: BigDecimal!
+  marketCap: BigDecimal!
+  quoteVirtReserve: BigDecimal!
+  quoteRealReserve: BigDecimal!
+  tokenReserve: BigDecimal!
+  marketPrice: BigDecimal!
+  floorPrice: BigDecimal!
+  holders: BigInt!
+
+  contents: BigInt!
+  contentValue: BigDecimal!
+  collectVolume: BigDecimal!
+
+  createEarnedQuote: BigDecimal!
+
+  collectSpentQuote: BigDecimal!
+  collectEarnedQuote: BigDecimal!
+
+  holderRevenueQuote: BigDecimal!
+  holderRevenueToken: BigDecimal!
+
+  treasuryRevenueQuote: BigDecimal!
+  treasuryRevenueToken: BigDecimal!
+
+  contentRevenueQuote: BigDecimal!
+  contentRevenueToken: BigDecimal!
+
+  createdAtTimestamp: BigInt!
+  createdAtBlockNumber: BigInt!
+
+  isModerated: Boolean!
+  moderators: [Moderator!]! @derivedFrom(field: "token")
+
+  tokenPositions: [TokenPosition!]! @derivedFrom(field: "token")
+  swaps: [Swap!]! @derivedFrom(field: "token")
+  tokenDayData: [TokenDayData!]! @derivedFrom(field: "token")
+  tokenHourData: [TokenHourData!]! @derivedFrom(field: "token")
+  tokenMinuteData: [TokenMinuteData!]! @derivedFrom(field: "token")
+
+  contentPositions: [ContentPosition!]! @derivedFrom(field: "token")
+  collects: [Collect!]! @derivedFrom(field: "token")
+  contentDayData: [ContentDayData!]! @derivedFrom(field: "token")
+  contentHourData: [ContentHourData!]! @derivedFrom(field: "token")
+  contentMinuteData: [ContentMinuteData!]! @derivedFrom(field: "token")
+}
+
+type TokenPosition @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  user: User!
+  balance: BigDecimal!
+  debt: BigDecimal!
+
+  contentCreated: BigInt!
+  createdCollects: BigInt!
+  createdContentValue: BigDecimal!
+  createEarnedQuote: BigDecimal!
+
+  contentOwned: BigInt!
+  contentValue: BigDecimal!
+  collectSpentQuote: BigDecimal!
+  collectEarnedQuote: BigDecimal!
+
+  affiliateRevenueQuote: BigDecimal!
+  affiliateRevenueToken: BigDecimal!
+
+  contentRevenueQuote: BigDecimal!
+  contentRevenueToken: BigDecimal!
+}
+
+type Swap @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  user: User!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+  quoteIn: BigDecimal!
+  quoteOut: BigDecimal!
+  tokenIn: BigDecimal!
+  tokenOut: BigDecimal!
+  marketPrice: BigDecimal!
+  floorPrice: BigDecimal!
+}
+
+type TokenDayData @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  timestamp: BigInt!
+  marketPrice: BigDecimal!
+  floorPrice: BigDecimal!
+  volume: BigDecimal!
+}
+
+type TokenHourData @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  timestamp: BigInt!
+  marketPrice: BigDecimal!
+  floorPrice: BigDecimal!
+  volume: BigDecimal!
+}
+
+type TokenMinuteData @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  timestamp: BigInt!
+  marketPrice: BigDecimal!
+  floorPrice: BigDecimal!
+  volume: BigDecimal!
+}
+
+type ContentPosition @entity(immutable: false) {
+  id: ID!
+  tokenId: BigInt!
+  token: Token!
+  creator: User!
+  owner: User!
+  uri: String!
+  isApproved: Boolean!
+  collectCount: BigInt!
+  epochId: BigInt!
+  startTime: BigInt!
+  initPrice: BigInt!
+}
+
+type Collect @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  creator: User!
+  prevOwner: User!
+  user: User!
+  tokenId: BigInt!
+  uri: String!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+  prevPrice: BigDecimal!
+  price: BigDecimal!
+}
+
+type ContentDayData @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  timestamp: BigInt!
+  volume: BigDecimal!
+  surplus: BigDecimal!
+}
+
+type ContentHourData @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  timestamp: BigInt!
+  volume: BigDecimal!
+  surplus: BigDecimal!
+}
+
+type ContentMinuteData @entity(immutable: false) {
+  id: ID!
+  token: Token!
+  timestamp: BigInt!
+  volume: BigDecimal!
+  surplus: BigDecimal!
+}
+
+type Moderator @entity(immutable: false) {
+  id: ID!
+  user: User!
+  token: Token!
+  isModerator: Boolean!
+}
+
+type Content @entity(immutable: false) {
+  id: ID!
+  token: Token!
+}
+
+type Rewarder @entity(immutable: false) {
+  id: ID!
+  token: Token!
 }

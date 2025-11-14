@@ -3,6 +3,15 @@
     "Core": {
       "address": "0x9Bea9c75063095ba8C6bF60F6B50858B140bF869",
       "startBlock": 33650509
+    },
+    "Token": {
+      "address": "0x5DD32c4909d80b1397c9665d048EF61EA065617C"
+    },
+    "Content": {
+      "address": "0xC511594e71809f8c13Bdc5E22d5b8Ca0d130D7d5"
+    },
+    "Rewarder": {
+      "address": "0xE41466Be8821844fa0e2D22fb2F8A38cCE096DE7"
     }
   }
 }
