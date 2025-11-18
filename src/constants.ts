@@ -1,7 +1,7 @@
 import { BigDecimal, BigInt } from "@graphprotocol/graph-ts/index";
 
 export const ADDRESS_ZERO = "0x0000000000000000000000000000000000000000";
-export const CORE_ADDRESS = "0x9Bea9c75063095ba8C6bF60F6B50858B140bF869";
+export const CORE_ADDRESS = "0x255F278Ad8Dff1C1FDCfeD97825522Df305D8B32";
 export const USDC_ADDRESS = "0x0113A749d4c3cb85ea0Bf3062b41C63acA669d2f";
 
 export const ZERO_BI = BigInt.fromI32(0);
@@ -18,3 +18,4 @@ export const INITIAL_PRICE = BigDecimal.fromString("0.001");
 export const INITIAL_TOTAL_SUPPLY = BigDecimal.fromString("1000000000");
 export const INITIAL_TOKEN_RESERVE = BigDecimal.fromString("1000000000");
 export const INITIAL_QUOTE_VIRT_RESERVE = BigDecimal.fromString("100000");
+export const CONTENT_INIT_PRICE = BigDecimal.fromString("1");

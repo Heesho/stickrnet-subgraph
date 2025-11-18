@@ -49,10 +49,10 @@ type Token @entity(immutable: false) {
   contentValue: BigDecimal!
   collectVolume: BigDecimal!
 
-  createEarnedQuote: BigDecimal!
-
-  collectSpentQuote: BigDecimal!
-  collectEarnedQuote: BigDecimal!
+  creatorEarned: BigDecimal!
+  holderEarned: BigDecimal!
+  collectorSpent: BigDecimal!
+  collectorEarned: BigDecimal!
 
   holderRevenueQuote: BigDecimal!
   holderRevenueToken: BigDecimal!
@@ -90,14 +90,13 @@ type TokenPosition @entity(immutable: false) {
   debt: BigDecimal!
 
   contentCreated: BigInt!
-  createdCollects: BigInt!
-  createdContentValue: BigDecimal!
-  createEarnedQuote: BigDecimal!
+  contentCreatedCollects: BigInt!
+  creatorEarned: BigDecimal!
 
   contentOwned: BigInt!
-  contentValue: BigDecimal!
-  collectSpentQuote: BigDecimal!
-  collectEarnedQuote: BigDecimal!
+  contentOwnedValue: BigDecimal!
+  collectorSpent: BigDecimal!
+  collectorEarned: BigDecimal!
 
   affiliateRevenueQuote: BigDecimal!
   affiliateRevenueToken: BigDecimal!
@@ -158,7 +157,7 @@ type ContentPosition @entity(immutable: false) {
   collectCount: BigInt!
   epochId: BigInt!
   startTime: BigInt!
-  initPrice: BigInt!
+  initPrice: BigDecimal!
 }
 
 type Collect @entity(immutable: false) {
@@ -168,11 +167,12 @@ type Collect @entity(immutable: false) {
   prevOwner: User!
   user: User!
   tokenId: BigInt!
+  epochId: BigInt!
   uri: String!
   blockNumber: BigInt!
   timestamp: BigInt!
-  prevPrice: BigDecimal!
-  price: BigDecimal!
+  buyPrice: BigDecimal!
+  sellPrice: BigDecimal!
 }
 
 type ContentDayData @entity(immutable: false) {
@@ -180,7 +180,6 @@ type ContentDayData @entity(immutable: false) {
   token: Token!
   timestamp: BigInt!
   volume: BigDecimal!
-  surplus: BigDecimal!
 }
 
 type ContentHourData @entity(immutable: false) {
@@ -188,7 +187,6 @@ type ContentHourData @entity(immutable: false) {
   token: Token!
   timestamp: BigInt!
   volume: BigDecimal!
-  surplus: BigDecimal!
 }
 
 type ContentMinuteData @entity(immutable: false) {
@@ -196,7 +194,6 @@ type ContentMinuteData @entity(immutable: false) {
   token: Token!
   timestamp: BigInt!
   volume: BigDecimal!
-  surplus: BigDecimal!
 }
 
 type Moderator @entity(immutable: false) {
