@@ -337,7 +337,7 @@ export function handleContent__ModeratorsSet(
   let content = Content.load(event.address.toHexString())!;
   let moderator = Moderator.load(
     content.token + "-" + event.params.account.toHexString()
-  )!;
+  );
   if (moderator == null) {
     moderator = new Moderator(
       content.token + "-" + event.params.account.toHexString()
