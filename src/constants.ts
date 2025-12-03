@@ -1,8 +1,8 @@
 import { BigDecimal, BigInt } from "@graphprotocol/graph-ts/index";
 
 export const ADDRESS_ZERO = "0x0000000000000000000000000000000000000000";
-export const CORE_ADDRESS = "0x255F278Ad8Dff1C1FDCfeD97825522Df305D8B32";
-export const USDC_ADDRESS = "0x0113A749d4c3cb85ea0Bf3062b41C63acA669d2f";
+export const CORE_ADDRESS = "0x7Af57A7F6E1Fb563088727038eBCB8868Ec2eAAD";
+export const USDC_ADDRESS = "0xCb965368961e63cAAc25557624FE73849E30f3B4";
 
 export const ZERO_BI = BigInt.fromI32(0);
 export const ONE_BI = BigInt.fromI32(1);

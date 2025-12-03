@@ -1,4 +1,10 @@
 {
+  "base": {
+    "Core": {
+      "address": "0x7Af57A7F6E1Fb563088727038eBCB8868Ec2eAAD",
+      "startBlock": 39005509
+    }
+  },
   "base-sepolia": {
     "Core": {
       "address": "0x9Bea9c75063095ba8C6bF60F6B50858B140bF869",

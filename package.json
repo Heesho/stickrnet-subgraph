@@ -4,6 +4,8 @@
   "scripts": {
     "codegen": "graph codegen",
     "build": "graph build",
+    "prepare:base": "node prepare.js base",
+    "prepare:base-sepolia": "node prepare.js base-sepolia",
     "deploy": "graph deploy --node https://api.studio.thegraph.com/deploy/ stickrnet",
     "create-local": "graph create --node http://localhost:8020/ stickrnet",
     "remove-local": "graph remove --node http://localhost:8020/ stickrnet",
